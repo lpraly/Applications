@@ -1,0 +1,19 @@
+{
+  "_lisez_moi": [
+    "Les sources de l'interpreteur Pyodide, essayees DANS L'ORDRE.",
+    "La premiere est une copie placee dans le depot : si vous la",
+    "mettez, la page ne contacte plus aucun hote exterieur. Le README",
+    "donne les deux facons de l'obtenir.",
+    "Les suivantes sont des adresses publiques. Si la page affiche",
+    "'aucune source n'a repondu', c'est ici, et nulle part ailleurs,",
+    "qu'il faut corriger : mettez la version courante de Pyodide.",
+    "Le numero de version est le SEUL point de ce site que je n'ai pas",
+    "pu verifier depuis mon environnement."
+  ],
+  "sources": [
+    "pyodide/",
+    "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/",
+    "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/",
+    "https://cdn.jsdelivr.net/pyodide/v314.0.2/full/"
+  ]
+}

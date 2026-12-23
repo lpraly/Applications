@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapport IEF — rédaction</title>
+<!--
+  RIEN N'EST ENREGISTRE, ET CE N'EST PAS UNE PROMESSE.
+
+  Cette page est servie par un hebergement STATIQUE : il n'execute
+  aucun code et ne recoit jamais de donnee. Tout — la lecture de la
+  trame, le formulaire, l'ecriture du rapport — tourne dans votre
+  navigateur, par Pyodide.
+
+  Le nom de l'enfant, sa date de naissance, son adresse et les
+  coordonnees de ses responsables ne quittent pas votre machine.
+
+  La page n'ecrit ni dans localStorage, ni dans sessionStorage, ni
+  dans IndexedDB, ni dans un cookie. Fermez l'onglet : il n'en reste
+  rien. Le controle du site verifie ces quatre points.
+-->
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#24313f;background:#f4f6f9}
+.bandeau{background:#1f3a56;color:#fff;padding:13px 22px}
+.bandeau h1{margin:0;font-size:17px;font-weight:650;letter-spacing:.2px}
+.bandeau p{margin:3px 0 0;font-size:12.5px;color:#b9cbdd}
+.wrap{max-width:1050px;margin:0 auto;padding:18px 22px 60px}
+.etape{background:#fff;border:1px solid #e2e7ee;border-radius:10px;
+  padding:14px 17px;margin:0 0 15px}
+.etape h2{margin:0 0 4px;font-size:14px;color:#36506c;
+  display:flex;align-items:center;gap:8px}
+.etape h2 i{display:inline-flex;align-items:center;justify-content:center;
+  width:21px;height:21px;border-radius:50%;background:#eef2f7;
+  color:#56697e;font-style:normal;font-size:12px;font-weight:700}
+.etape.faite h2 i{background:#2c6e42;color:#fff}
+.etape p.q{margin:0 0 9px;font-size:12.5px;color:#8595a6}
+.choix{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+button,.bt{padding:7px 13px;font:600 13px sans-serif;border-radius:7px;
+  border:1px solid #c9d4e0;background:#fff;color:#36506c;cursor:pointer}
+button:hover,.bt:hover{background:#f3f7fb}
+button.prim{background:#1f3a56;border-color:#1f3a56;color:#fff}
+button.prim:hover{background:#2b4e71}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.msg{margin-top:9px;font:600 12.5px sans-serif}
+.msg.ok{color:#2c6e42}.msg.ko{color:#a33}.msg.att{color:#8a5a2c}
+#forme{margin-top:4px}
+#forme:empty::before{content:"Choisissez une trame pour afficher le formulaire.";
+  color:#a7b3c0;font-style:italic;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.avert{background:#fdf7ec;border:1px solid #f0e0c4;border-radius:9px;
+  padding:11px 15px;margin:0 0 15px;font-size:12.5px;color:#6b5733}
+.avert b{color:#4a3c22}
+#chargement{padding:40px 22px;text-align:center;color:#56697e;font-size:13px}
+</style>
+</head>
+<body>
+<div class="bandeau">
+  <h1>Rapport IEF — rédaction</h1>
+  <p>Instruction en famille · la saisie ne quitte pas votre navigateur</p>
+</div>
+
+<div class="wrap">
+
+<div class="avert">
+  <b>Rien n'est enregistré.</b> Cette page est hébergée sur un service
+  qui ne sert que des fichiers et n'exécute aucun code&nbsp;: la lecture
+  de la trame, votre saisie et l'écriture du rapport se font
+  entièrement dans ce navigateur. Le nom de l'enfant, sa date de
+  naissance, son adresse et les coordonnées de ses responsables ne
+  sont envoyés nulle part. <b>Fermez l'onglet et il n'en reste
+  rien</b> — pensez donc à produire le rapport avant de partir.
+</div>
+
+<div id="chargement">Préparation de l'outil…</div>
+<p id="origine" style="margin:0 0 14px;font-size:11.5px;color:#8595a6"></p>
+
+<div id="appli" hidden>
+
+  <div class="etape" id="e1">
+    <h2><i>1</i> La trame</h2>
+    <p class="q">Choisissez la trame du contrôle. Vous pouvez aussi en
+      ouvrir une autre depuis votre machine&nbsp;: elle n'est pas
+      téléversée, seulement lue ici.</p>
+    <div class="choix" id="trames"></div>
+    <div class="choix" style="margin-top:9px">
+      <label class="bt">Ouvrir une autre trame…
+        <input type="file" id="f-trame" accept=".docx" class="sr"></label>
+      <button type="button" id="b-diag" disabled>Ce que l'outil a lu</button>
+    </div>
+    <div class="msg" id="m1"></div>
+    <div id="diag" hidden style="margin-top:10px"></div>
+  </div>
+
+  <div class="etape" id="e2">
+    <h2><i>2</i> Le contrôle précédent <span style="font-weight:400;
+      color:#8595a6;font-size:12px">— facultatif</span></h2>
+    <p class="q">Pour un second contrôle, ouvrez le rapport précédent&nbsp;:
+      ses réponses s'afficheront en rappel à côté de chaque champ.
+      Elles ne remplissent pas les champs — c'est vous qui reprenez ou
+      non.</p>
+    <div class="choix">
+      <label class="bt">Ouvrir un rapport précédent…
+        <input type="file" id="f-prec" accept=".docx" class="sr"></label>
+      <button type="button" id="b-oublier" hidden>Oublier ce rappel</button>
+    </div>
+    <div class="msg" id="m2"></div>
+  </div>
+
+  <div class="etape" id="e3">
+    <h2><i>3</i> La saisie</h2>
+    <div id="forme"></div>
+  </div>
+
+  <div class="etape" id="e4">
+    <h2><i>4</i> Le rapport</h2>
+    <p class="q">Le document est écrit à partir de la trame, dans votre
+      navigateur, et proposé au téléchargement.</p>
+    <div class="choix">
+      <button type="button" class="prim" id="b-produire" disabled>
+        Produire le rapport</button>
+    </div>
+    <div class="msg" id="m4"></div>
+  </div>
+
+</div>
+</div>
+
+<!--
+  L'INTERPRETEUR N'EST PLUS APPELE PAR UNE BALISE EN DUR.
+
+  J'avais ecrit ici une adresse portant un numero de version precis.
+  Or la numerotation de Pyodide a change (une ligne 0.29.x, puis une
+  ligne 314.x calee sur Python 3.14), et un numero qui n'existe pas
+  donne une page qui ne demarre JAMAIS, sans autre explication qu'un
+  404 dans la console.
+
+  app.js essaie desormais plusieurs sources dans l'ordre, la copie
+  locale d'abord, et dit laquelle a repondu. Voir sources.json.
+-->
+<script src="app.js"></script>
+</body>
+</html>
